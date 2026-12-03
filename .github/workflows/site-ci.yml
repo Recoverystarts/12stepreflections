@@ -1,0 +1,154 @@
+# Finished product for automation: no other steps needed.
+# Site CI for recoverystarts.com, on every PR into main and every push to main.
+#   site-check     builds dist/ with scripts/pages-dist.sh (the Pages build command), runs the Functions security tests,
+#                  scripts/ci/site-check.js, and the quote gate scripts/audit-readings.js. The quote gate reads the A.A.
+#                  source scans from the private repo Recoverystarts/recovery-einstein via the EINSTEIN_READ_TOKEN secret;
+#                  without the secret that step is skipped with a warning.
+#   preview-links  waits for Cloudflare Pages' check on the PR's commit, reads its preview URL, and runs
+#                  scripts/ci/preview-links.js against it.
+#   merge          the merge robot for Claude pull requests, as in the map repos: a claude/* PR from this repo that is
+#                  ready for review (not a draft) is merged by GitHub itself once site-check and preview-links have
+#                  both passed, at the commit they checked. Cloudflare Pages deploys main on push. Deleting the job
+#                  turns it off.
+name: Site CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site-check:
+    name: site-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build (scripts/pages-dist.sh, the Pages build command)
+        run: sh scripts/pages-dist.sh
+      - name: Functions security tests
+        run: node --test tests/functions-security.test.mjs
+      - name: The translation build keeps pages (tests/i18n-build-keeps-pages.test.mjs)
+        run: |
+          npm ci --prefix scripts/i18n --no-audit --no-fund
+          node --test tests/i18n-build-keeps-pages.test.mjs
+      - name: File count, pages per language, internal links, translated → English
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: |
+          case "$BASE" in 0000000*|"") BASE=HEAD~1 ;; esac
+          node scripts/ci/site-check.js --base "$BASE"
+      - name: Quote sources (private recovery-einstein; needs EINSTEIN_READ_TOKEN)
+        id: hist
+        env:
+          TOKEN: ${{ secrets.EINSTEIN_READ_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::audit-readings.js skipped: no EINSTEIN_READ_TOKEN secret yet (the A.A. sources are in the private recovery-einstein repo)"
+            echo "have=0" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git init -q "$RUNNER_TEMP/re" && cd "$RUNNER_TEMP/re"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/Recoverystarts/recovery-einstein.git"
+          git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- historian-sources
+          # the OCR repair map comes from the fix/ocr-corpus-repairs branch when main lacks it
+          if [ ! -f historian-sources/ocr-repairs.json ]; then
+            git fetch -q --depth 1 origin fix/ocr-corpus-repairs && git show FETCH_HEAD:historian-sources/ocr-repairs.json > historian-sources/ocr-repairs.json
+          fi
+          git remote remove origin
+          echo "have=1" >> "$GITHUB_OUTPUT"
+      - name: Quote gate (scripts/audit-readings.js)
+        if: steps.hist.outputs.have == '1'
+        env:
+          HISTORIAN_SOURCES: ${{ runner.temp }}/re/historian-sources
+        run: node scripts/audit-readings.js
+
+  preview-links:
+    name: preview-links
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for Cloudflare Pages' preview of this commit
+        id: preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for i in $(seq 1 60); do
+            j=$(gh api "repos/$REPO/commits/$SHA/check-runs?check_name=Cloudflare%20Pages" --jq '.check_runs[0] | {status, conclusion, summary: .output.summary}' 2>/dev/null || echo '{}')
+            st=$(jq -r '.status // ""' <<<"$j"); co=$(jq -r '.conclusion // ""' <<<"$j")
+            if [ "$st" = completed ]; then
+              if [ "$co" != success ]; then echo "::error::Cloudflare Pages could not build this commit ($co): see its check on the PR"; exit 1; fi
+              url=$(jq -r '.summary' <<<"$j" | grep -oE 'https://[a-z0-9]+\.recoverystarts-site\.pages\.dev' | head -1)
+              [ -n "$url" ] || { echo "::error::no preview URL in Cloudflare Pages' check"; exit 1; }
+              echo "url=$url" >> "$GITHUB_OUTPUT"; echo "preview: $url"; exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::Cloudflare Pages did not finish a preview of $SHA in 20 minutes"; exit 1
+      - name: Build dist/ (to know which translated pages exist)
+        run: sh scripts/pages-dist.sh
+      - name: Link check on the preview (scripts/ci/preview-links.js)
+        env:
+          URL: ${{ steps.preview.outputs.url }}
+        run: node scripts/ci/preview-links.js "$URL"
+
+  # Finished product for automation: no other steps needed. A non-draft claude/* PR merges once the whole of Site CI
+  # passes (site-check and preview-links), at the commit that was checked (--match-head-commit).
+  # GitHub answered "502 Bad Gateway" to the merge of #123 on 2026-11-30 while the merge itself went through, which left
+  # this job red on a merged PR. So a call that fails is followed by a look at the PR: merged = done; otherwise one more try.
+  # Whether the PR is a draft is asked of GitHub at that moment, not read from the event: a push and a "ready" click a
+  # second apart start two runs, the later one cancels the earlier, and the one left may carry the event that still said
+  # draft (two map-repo PRs sat ready and unmerged for that reason on 2026-11-30).
+  merge:
+    needs: [site-check, preview-links]
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'claude/') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the commit that was checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$(gh pr view "$PR" --repo "$REPO" --json isDraft --jq .isDraft)" != false ]; then
+            echo "a draft: nothing merges until it is marked ready"; exit 0
+          fi
+          for try in 1 2; do
+            if gh pr merge "$PR" --repo "$REPO" --merge --match-head-commit "$SHA" --delete-branch; then exit 0; fi
+            sleep 10
+            if [ "$(gh pr view "$PR" --repo "$REPO" --json state --jq .state)" = MERGED ]; then
+              echo "merged: the call's own answer was lost"; exit 0
+            fi
+          done
+          echo "::error::could not merge #$PR at $SHA"; exit 1

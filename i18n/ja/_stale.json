@@ -1,0 +1,34 @@
+{
+ "_note": "Translations whose English segment is no longer on any page (the home hero, meetings and privacy sentences that changed in November 2026, the daily pages' email box, older map lines). Kept as translation memory; check.mjs and build.mjs skip files starting with _. Grouped by the file they came from.",
+ "core": {
+  "de9d50e6b77b": "<0>ミーティングマップ</0>",
+  "bb8608ddb151": "<0>どこでも、どのミーティングでも</0> <1>オンラインミーティングを何時でも</1> <2>ビッグブック検索</2> <3>Recovery Einsteinと話す</3>",
+  "7068b718522e": "回復のミーティングを探す — AA、NA、CMA、GAほか | Recovery Starts",
+  "d36b2a0a86ff": "AA、NA、CMA、CA、GA、SAA、Recovery Dharma、SMART Recovery、Celebrate Recoveryの無料のミーティング案内。近くのミーティングやオンラインミーティングを今日見つけられます。",
+  "2dfd52ca25da": "回復のミーティングを探す — 9つの自助グループ | Recovery Starts",
+  "7f8ce74fbf30": "AA、NA、CMA、CA、GA、SAA、Recovery Dharma、SMART Recovery、Celebrate Recoveryの無料のミーティング案内です。",
+  "449170234744": "ミーティング会場",
+  "ccaf6385fe87": "下の自助グループはどれも無料で参加でき、何かに署名を求められることもありません。最初の4つは私たち自身のミーティング一覧を開きます。それぞれのグループが公開しているすべてのミーティングを、ひとつの地図で見られます。残りは、そのグループ自身の検索ページを開きます。"
+ },
+ "daily-reflection-1": {
+  "4883fe6d7cc0": "明日の朝",
+  "7da082a8c21c": "毎朝、Einsteinのビッグブックの視点で一日を始めましょう――世の中が騒がしくなる前の、静かなひとときです。",
+  "5e2f932b0d27": "あなたのメールアドレス",
+  "c94d3175a656": "メールアドレス",
+  "955433839ba4": "送ってもらう"
+ },
+ "maps": {
+  "f8db13452d06": "世界中の無料ミーティングマップ：A.A.、N.A.、C.M.A.、C.A.／家族や友人のための Al-Anon、Nar-Anon、Gam-Anon、Families Anonymous、Co-Anon／M.A.、NicA、D.A.A.、H.A.、Pills A.、DAA UK。あなたのマップを選んでください。",
+  "ae51bc51b574": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>お酒を飲む人、薬物を使う人、ギャンブルをする人の家族や友人のために</7>",
+  "72fec9e24cce": "Al-Anon · Nar-Anon · Gam-Anon · Families Anonymous · Co-Anon: お酒を飲む人、薬物を使う人、ギャンブルをする人の家族や友人のために",
+  "00d02f4d5d2c": "いつでも参加できる無料のオンライン・電話ミーティング：A.A.、N.A.、C.M.A.、C.A.／家族や友人のための Al-Anon、Nar-Anon、Gam-Anon、Families Anonymous、Co-Anon／M.A.、NicA、D.A.A.、H.A.、Pills A.、DAA UK。あなたのミーティングを選んでください。",
+  "75130aeed939": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>お酒を飲む人、薬物を使う人、ギャンブルをする人の家族や友人のために</7>"
+ },
+ "topup-books": {
+  "692bf73d72a7": "<0>運営者について。</0>recoverystarts.comは、カナダ・アルバータ州カルガリーの<1>AutoGrow AI Solutions</1>のプロジェクト、Recovery Startsが運営しています。連絡先は<2>hello@recoverystarts.com</2>です。",
+  "4e9cf2cc1a67": "<0>訪問数。</0>Google AnalyticsとCloudflare Web Analyticsを使っています。訪れた人の数、読まれたページ、おおよそどの国から来たか、どんな機器を使っているかといったことがわかります。Google Analyticsはそのために、お使いのブラウザにクッキーを保存します。IPアドレスは短縮するよう設定しています。Cloudflare Web Analyticsはクッキーを使いません。",
+  "047a600b0da8": "サイトを無料に保つため、広告を表示することがあります。表示する場合、Googleとその広告パートナーは、このサイトや他のサイトでの閲覧履歴に基づいて広告を表示するために、クッキーを使うことがあります。パーソナライズ広告は<0>adssettings.google.com</0>でオフにでき、他社の広告クッキーについては<1>aboutads.info</1>で知ることができます。英国とヨーロッパの訪問者には、パーソナライズ広告を表示する前に同意を求めます。広告によって、表示されるミーティングが変わることはありません。",
+  "21085bfe217c": "私たちがあなたについて何を保有しているかを尋ねたり、その削除を求めたりできます：<0>hello@recoverystarts.com</0>",
+  "2e7096f7fc36": "最終更新：2026年10月。"
+ }
+}

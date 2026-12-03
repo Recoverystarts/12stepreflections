@@ -1,0 +1,34 @@
+{
+ "_note": "Translations whose English segment is no longer on any page (the home hero, meetings and privacy sentences that changed in November 2026, the daily pages' email box, older map lines). Kept as translation memory; check.mjs and build.mjs skip files starting with _. Grouped by the file they came from.",
+ "core": {
+  "de9d50e6b77b": "<0>خريطة الاجتماعات</0>",
+  "bb8608ddb151": "<0>أي اجتماع، في أي مكان</0> <1>اجتماعات عبر الإنترنت، في أي ساعة</1> <2>محرّك بحث الكتاب الكبير</2> <3>تحدّث مع Recovery Einstein</3>",
+  "7068b718522e": "ابحث عن اجتماعات التعافي — AA وNA وCMA وGA وغيرها | Recovery Starts",
+  "d36b2a0a86ff": "دليل مجاني لاجتماعات التعافي: AA وNA وCMA وCA وGA وSAA وRecovery Dharma وSMART Recovery وCelebrate Recovery. ابحث عن اجتماعات قريبة أو عبر الإنترنت اليوم.",
+  "2dfd52ca25da": "ابحث عن اجتماعات التعافي — 9 زمالات | Recovery Starts",
+  "7f8ce74fbf30": "دليل اجتماعات مجاني لـ AA وNA وCMA وCA وGA وSAA وRecovery Dharma وSMART Recovery وCelebrate Recovery.",
+  "449170234744": "القاعات",
+  "ccaf6385fe87": "حضور كل الزمالات أدناه مجاني، ولن يطلب منك أحد أن توقّع على أي شيء. أول أربع منها تفتح قوائم الاجتماعات الحيّة الخاصة بنا — كل اجتماع تنشره تلك الزمالات، على خريطة واحدة. أما البقية فتفتح أداة البحث الخاصة بكل زمالة."
+ },
+ "daily-reflection-1": {
+  "4883fe6d7cc0": "صباح الغد",
+  "7da082a8c21c": "ابدأ كل يوم بنظرة Einstein من الكتاب الكبير — لحظة&nbsp;هادئة قبل أن يعلو ضجيج العالم.",
+  "5e2f932b0d27": "بريدك الإلكتروني",
+  "c94d3175a656": "عنوان البريد الإلكتروني",
+  "955433839ba4": "أرسله إليّ"
+ },
+ "maps": {
+  "f8db13452d06": "خرائط اجتماعات مجانية حول العالم: A.A. و‏N.A. و‏C.M.A. و‏C.A.؛ و‏Al-Anon و‏Nar-Anon و‏Gam-Anon و‏Families Anonymous و‏Co-Anon للأسر والأصدقاء؛ و‏M.A. و‏NicA و‏D.A.A. و‏H.A. و‏Pills A. و‏DAA UK. اختر خريطتك.",
+  "ae51bc51b574": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>لأسر وأصدقاء من يشرب الكحول أو يتعاطى المخدرات أو يقامر</7>",
+  "72fec9e24cce": "Al-Anon · Nar-Anon · Gam-Anon · Families Anonymous · Co-Anon: لأسر وأصدقاء من يشرب الكحول أو يتعاطى المخدرات أو يقامر",
+  "00d02f4d5d2c": "اجتماعات مجانية عبر الإنترنت والهاتف، في أي ساعة: A.A. و‏N.A. و‏C.M.A. و‏C.A.؛ و‏Al-Anon و‏Nar-Anon و‏Gam-Anon و‏Families Anonymous و‏Co-Anon للأسر والأصدقاء؛ و‏M.A. و‏NicA و‏D.A.A. و‏H.A. و‏Pills A. و‏DAA UK. اختر اجتماعاتك.",
+  "75130aeed939": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>لأسر وأصدقاء من يشرب الكحول أو يتعاطى المخدرات أو يقامر</7>"
+ },
+ "topup-books": {
+  "692bf73d72a7": "<0>من نحن.</0> يديره Recovery Starts، وهو مشروع تابع لـ <1>AutoGrow AI Solutions</1>، كالغاري، ألبرتا، كندا. ويمكنك مراسلتنا على <2>hello@recoverystarts.com</2>.",
+  "4e9cf2cc1a67": "<0>أعداد الزيارات.</0> نستخدم Google Analytics وCloudflare Web Analytics. فهما يخبراننا بأمور مثل كم شخصًا زار الموقع، وأي الصفحات قرأوا، وتقريبًا من أي بلد جاؤوا، وأي نوع من الأجهزة استخدموا. ويضع Google Analytics ملفات تعريف ارتباط (كوكيز) في متصفحك ليفعل ذلك، ونطلب منه أن يختصر عنوان IP الخاص بك. أما Cloudflare Web Analytics فلا يستخدم ملفات تعريف الارتباط.",
+  "047a600b0da8": "لإبقاء الموقع مجانيًا، قد نعرض إعلانات. وإن فعلنا، فقد تستخدم Google وشركاؤها الإعلانيون ملفات تعريف الارتباط لعرض إعلانات بناءً على زياراتك لهذا الموقع ولمواقع أخرى. ويمكنك إيقاف الإعلانات المخصصة على <0>adssettings.google.com</0>، والاطلاع على ملفات تعريف الارتباط الإعلانية لشركات أخرى على <1>aboutads.info</1>. ويُطلب من الزوار في المملكة المتحدة وأوروبا الموافقة قبل عرض أي إعلانات مخصصة. والإعلان لا يغيّر أبدًا أي الاجتماعات تراها.",
+  "21085bfe217c": "اسألنا عمّا لدينا عنك، أو اطلب منا حذفه: <0>hello@recoverystarts.com</0>.",
+  "2e7096f7fc36": "آخر تحديث: أكتوبر 2026."
+ }
+}

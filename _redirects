@@ -1,0 +1,28 @@
+# ads.txt is served by Raptive. www.recoverystarts.com/ads.txt first 301s to the apex (a zone rule, not in this repo),
+# then here: one hop off-domain.
+/ads.txt https://ads.adthrive.com/sites/6ae0f40dc893d31cf2e0eb8c/ads.txt 301
+
+# Legacy paths still indexed by Google — walk people home, not to a 404
+/services/ / 301
+/services / 301
+
+# Old (pre-rebuild) Daily Reflections addresses.
+/daily-reflections /daily-reflection/ 301
+/daily-reflections/ /daily-reflection/ 301
+/dailyreflections-january /daily-reflection/january/ 301
+/dailyreflections-february /daily-reflection/february/ 301
+/dailyreflections-march /daily-reflection/march/ 301
+/dailyreflections-april /daily-reflection/april/ 301
+/dailyreflections-may /daily-reflection/may/ 301
+/dailyreflections-june /daily-reflection/june/ 301
+/dailyreflections-july /daily-reflection/july/ 301
+/dailyreflections-august /daily-reflection/august/ 301
+/dailyreflections-september /daily-reflection/september/ 301
+/dailyreflections-october /daily-reflection/october/ 301
+/dailyreflections-november /daily-reflection/november/ 301
+/dailyreflections-december /daily-reflection/december/ 301
+
+# /ai/ is the readable twin of the meetings' llms.txt,
+# served by the meeting finder under /meetings/ (the worker proxies /meetings/*).
+/ai /meetings/ai/ 302
+/ai/ /meetings/ai/ 302

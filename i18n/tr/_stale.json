@@ -1,0 +1,34 @@
+{
+ "_note": "Translations whose English segment is no longer on any page (the home hero, meetings and privacy sentences that changed in November 2026, the daily pages' email box, older map lines). Kept as translation memory; check.mjs and build.mjs skip files starting with _. Grouped by the file they came from.",
+ "core": {
+  "de9d50e6b77b": "<0>Toplantı Haritası</0>",
+  "bb8608ddb151": "<0>Her Toplantı, Her Yerde</0> <1>Çevrim İçi Toplantılar, Her Saatte</1> <2>Büyük Kitap Arama Motoru</2> <3>Recovery Einstein’la Konuşun</3>",
+  "7068b718522e": "İyileşme Toplantıları Bulun — A.A., N.A., C.M.A., G.A. ve Fazlası | Recovery Starts",
+  "d36b2a0a86ff": "A.A., N.A., C.M.A., C.A., G.A., S.A.A., Recovery Dharma, SMART Recovery ve Celebrate Recovery için ücretsiz toplantı rehberi. Bugün yakınınızdaki ya da çevrim içi bir toplantıyı bulun.",
+  "2dfd52ca25da": "İyileşme Toplantıları Bulun — 9 Topluluk | Recovery Starts",
+  "7f8ce74fbf30": "A.A., N.A., C.M.A., C.A., G.A., S.A.A., Recovery Dharma, SMART Recovery ve Celebrate Recovery için ücretsiz toplantı rehberi.",
+  "449170234744": "Toplantılar",
+  "ccaf6385fe87": "Aşağıdaki her topluluğun toplantılarına katılmak ücretsiz ve kimse sizden bir şey imzalamanızı istemez. İlk dördü kendi canlı toplantı listelerimizi açar: o toplulukların yayımladığı her toplantı, tek bir haritada. Diğerleri o topluluğun kendi toplantı bulucusunu açar."
+ },
+ "daily-reflection-1": {
+  "4883fe6d7cc0": "Yarın sabah",
+  "7da082a8c21c": "Her güne Einstein’ın Büyük Kitap’tan bakışıyla başlayın — dünya gürültüye boğulmadan önce&nbsp;sakin bir an.",
+  "5e2f932b0d27": "e-posta adresiniz",
+  "c94d3175a656": "E-posta adresi",
+  "955433839ba4": "Bana gönder"
+ },
+ "maps": {
+  "f8db13452d06": "Dünya genelinde ücretsiz toplantı haritaları: A.A., N.A., C.M.A. ve C.A.; aileler ve arkadaşlar için Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous ve Co-Anon; M.A., NicA, D.A.A., H.A., Pills A. ve DAA UK. Size uygun olanı seçin.",
+  "ae51bc51b574": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>İçki içen, madde kullanan ya da kumar oynayan birinin ailesi ve arkadaşları için</7>",
+  "72fec9e24cce": "Al-Anon · Nar-Anon · Gam-Anon · Families Anonymous · Co-Anon: İçki içen, madde kullanan ya da kumar oynayan birinin ailesi ve arkadaşları için",
+  "00d02f4d5d2c": "Her saatte ücretsiz çevrim içi ve telefon toplantıları: A.A., N.A., C.M.A. ve C.A.; aileler ve arkadaşlar için Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous ve Co-Anon; M.A., NicA, D.A.A., H.A., Pills A. ve DAA UK. Size uygun olanları seçin.",
+  "75130aeed939": "<0><1><2>Al-Anon</2><3>Nar-Anon</3><4>Gam-Anon</4><5>Families Anonymous</5><6>Co-Anon</6></1></0><7>İçki içen, madde kullanan ya da kumar oynayan birinin ailesi ve arkadaşları için</7>"
+ },
+ "topup-books": {
+  "692bf73d72a7": "<0>Biz kimiz.</0> recoverystarts.com, Kanada’nın Alberta eyaletindeki Calgary’de bulunan <1>AutoGrow AI Solutions</1>’ın bir projesi olan Recovery Starts tarafından işletilir. Bize <2>hello@recoverystarts.com</2> adresinden ulaşabilirsiniz.",
+  "4e9cf2cc1a67": "<0>Ziyaret sayıları.</0> Google Analytics ve Cloudflare Web Analytics kullanıyoruz. Bunlar bize kaç kişinin ziyaret ettiği, hangi sayfaları okuduğu, kabaca hangi ülkeden geldiği ve nasıl bir cihaz kullandığı gibi şeyleri söyler. Google Analytics bunu yapmak için tarayıcınıza çerez yerleştirir ve ondan IP adresinizi kısaltmasını isteriz. Cloudflare Web Analytics çerez kullanmaz.",
+  "047a600b0da8": "Siteyi ücretsiz tutmak için reklam gösterebiliriz. Gösterirsek, Google ve reklam ortakları, bu sitedeki ve diğer sitelerdeki ziyaretlerinize dayalı reklamlar göstermek için çerez kullanabilir. Kişiselleştirilmiş reklamları <0>adssettings.google.com</0> adresinden kapatabilir, diğer şirketlerin reklam çerezleri hakkında <1>aboutads.info</1> adresinden bilgi edinebilirsiniz. Birleşik Krallık ve Avrupa’daki ziyaretçilerden, kişiselleştirilmiş reklam gösterilmeden önce onay istenir. Bir reklam, hangi toplantıları gördüğünüzü hiçbir zaman değiştirmez.",
+  "21085bfe217c": "Hakkınızda neye sahip olduğumuzu bize sorun ya da silmemizi isteyin: <0>hello@recoverystarts.com</0>.",
+  "2e7096f7fc36": "Son güncelleme: Ekim 2026."
+ }
+}

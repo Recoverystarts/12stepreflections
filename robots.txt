@@ -1,0 +1,70 @@
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+# /add-meeting/ with a query string: every meeting page links the add/fix form as /add-meeting/?page=…&name=…, one
+# copy of the same form per meeting. The plain /add-meeting/ page is open; the per-meeting copies are skipped in every
+# group, because a crawler follows only its most specific group.
+
+User-agent: *
+Allow: /
+
+# Our own build tooling and source data. Not content — no reason to index it.
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /data/
+Disallow: /add-meeting/?
+Disallow: /add-meeting?
+
+# Googlebot: also skips the ?hl= language copies of meeting pages (they carry noindex + a canonical to the plain
+# page). Other crawlers still read every variant. This group repeats the rules above.
+User-agent: Googlebot
+Allow: /
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /data/
+Disallow: /add-meeting/?
+Disallow: /add-meeting?
+Disallow: /*?hl=
+Disallow: /*&hl=
+
+# AI training crawlers. Search crawlers (Googlebot, Bingbot) and AI assistants fetching a page for someone right now
+# (ChatGPT-User, Claude-User, Perplexity-User and the like) are welcome under the groups above. Cloudflare also
+# enforces this (AI Crawl Control: Training = Disallow, plus a custom block rule).
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: ShapBot
+Disallow: /
+
+# For AI assistants: https://recoverystarts.com/llms.txt (meetings: https://recoverystarts.com/meetings/llms.txt)
+
+# sitemap.xml is an index: one sitemap per language (sitemap-<lang>.xml: en and the 14 translations), each URL listing
+# its other-language versions (hreflang). Written by scripts/i18n/build.mjs (sitemap.mjs) on every build.
+# sitemap-meetings.xml is the meeting finder's own index, so it's named here on its own line.
+Sitemap: https://recoverystarts.com/sitemap.xml
+Sitemap: https://recoverystarts.com/sitemap-meetings.xml
+# The family map (Al-Anon, Nar-Anon, Gam-Anon, Families Anonymous, Co-Anon and ACA, served by its own Worker)
+Sitemap: https://recoverystarts.com/family/sitemap.xml
+# The substance fellowships map (M.A., NicA, D.A.A., H.A., Pills A. and DAA UK, served by its own Worker)
+Sitemap: https://recoverystarts.com/substances/sitemap.xml
+# The behaviors map (G.A., CoDA, FA, FAA and GAA, served by its own Worker)
+Sitemap: https://recoverystarts.com/behaviors/sitemap.xml
+# The balance map (D.A., U.A., SpA, W.A., ITAA and CLA; the behaviors Worker sends /balance to its own service)
+Sitemap: https://recoverystarts.com/balance/sitemap.xml
+# Every reading page (Steps, Traditions, Concepts, history, the Big Book, A.A. questions, daily readings), lastmod = when
+# its text last changed. Built by scripts/build-start-here.mjs with the hub at /start-here/.
+Sitemap: https://recoverystarts.com/sitemap-reading.xml
+
+# PerplexityBot: same rules as *, plus a crawl delay.
+User-agent: PerplexityBot
+Allow: /
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /data/
+Disallow: /add-meeting/?
+Disallow: /add-meeting?
+Crawl-delay: 10

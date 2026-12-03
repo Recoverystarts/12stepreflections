@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- brand:icons -->
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="application-name" content="Recovery Starts">
+  <meta name="theme-color" content="#14110d">
+  <meta charset="UTF-8">
+  <!-- Raptive Head Tag Manual --><script data-no-optimize="1" data-cfasync="false">(function(w, d) { w.adthrive = w.adthrive || {}; w.adthrive.cmd = w.adthrive.cmd || []; w.adthrive.plugin = 'adthrive-ads-manual'; w.adthrive.host = 'ads.adthrive.com'; var s = d.createElement('script'); s.async = true; s.referrerpolicy='no-referrer-when-downgrade'; s.src = 'https://' + w.adthrive.host + '/sites/6ae0f40dc893d31cf2e0eb8c/ads.min.js?referrer=' + w.encodeURIComponent(w.location.href) + '&cb=' + (Math.floor(Math.random() * 100) + 1); var n = d.getElementsByTagName('script')[0]; n.parentNode.insertBefore(s, n);})(window, document);</script><!-- End of Raptive Head Tag -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Традиция на сегодня | Recovery Starts</title>
+  <meta name="description" content="Читайте Традицию на сегодня — одно чтение в день о Двенадцати Традициях АА на основе развёрнутой формы (стр. 563–566).">
+  <meta name="robots" content="noindex,follow">
+  <link rel="stylesheet" href="/style.css?v=316f600a1e">
+  <link rel="stylesheet" href="/style.ru.css?v=5195e33d36">
+  <script>
+    // Auto-redirect to today's reading. Falls back to the hub if that month
+    // isn't published yet.
+    // Stay in the reader's language: /es/…/today/ goes to /es/…, English to /…. A day a language hasn't published
+    // yet falls back to the English one (404.html sends a missing /<lang>/ page to its English path).
+    var L = (document.documentElement.lang || 'en').split('-')[0].toLowerCase();
+    var P = L !== 'en' && location.pathname.indexOf('/' + L + '/') === 0 ? '/' + L : '';
+    var MONTHS = ["january","february","march","april","may","june","july","august","september","october","november","december"];
+    var LIVE = ["january","february","march","april","may","june","july","august","september","october","november","december"];
+    var now = new Date();
+    var month = MONTHS[now.getMonth()];
+    var day = now.getDate();
+    if (LIVE.indexOf(month) !== -1) {
+      window.location.replace(P + '/daily-tradition/' + month + '-' + day + '/');
+    } else {
+      window.location.replace(P + '/daily-tradition/');
+    }
+  </script>
+  <link rel="canonical" href="https://recoverystarts.com/ru/daily-tradition/today/">
+  <link rel="alternate" hreflang="en" href="https://recoverystarts.com/daily-tradition/today/">
+  <link rel="alternate" hreflang="ru" href="https://recoverystarts.com/ru/daily-tradition/today/">
+  <link rel="alternate" hreflang="es" href="https://recoverystarts.com/es/daily-tradition/today/">
+  <link rel="alternate" hreflang="pt-BR" href="https://recoverystarts.com/pt/daily-tradition/today/">
+  <link rel="alternate" hreflang="fr" href="https://recoverystarts.com/fr/daily-tradition/today/">
+  <link rel="alternate" hreflang="fa" href="https://recoverystarts.com/fa/daily-tradition/today/">
+  <link rel="alternate" hreflang="pl" href="https://recoverystarts.com/pl/daily-tradition/today/">
+  <link rel="alternate" hreflang="de" href="https://recoverystarts.com/de/daily-tradition/today/">
+  <link rel="alternate" hreflang="sv" href="https://recoverystarts.com/sv/daily-tradition/today/">
+  <link rel="alternate" hreflang="nl" href="https://recoverystarts.com/nl/daily-tradition/today/">
+  <link rel="alternate" hreflang="hi" href="https://recoverystarts.com/hi/daily-tradition/today/">
+  <link rel="alternate" hreflang="ja" href="https://recoverystarts.com/ja/daily-tradition/today/">
+  <link rel="alternate" hreflang="ar" href="https://recoverystarts.com/ar/daily-tradition/today/">
+  <link rel="alternate" hreflang="tr" href="https://recoverystarts.com/tr/daily-tradition/today/">
+  <link rel="alternate" hreflang="x-default" href="https://recoverystarts.com/daily-tradition/today/">
+<style id="rs-globe-css">
+.rs-globe{position:relative;order:9;margin-left:12px;flex:none;font-family:var(--font-ui,system-ui)}
+.rs-globe summary{list-style:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#F2F4FF;cursor:pointer}
+.rs-globe summary::-webkit-details-marker{display:none}
+.rs-globe summary:hover{border-color:#2DD4BF;color:#2DD4BF}
+.rs-globe .rs-langs{position:absolute;right:0;top:calc(100% + 10px);min-width:180px;background:#0E111C;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px;box-shadow:0 24px 56px rgba(0,0,0,.55);display:flex;flex-direction:column;z-index:1000}
+.rs-globe .rs-langs a,.rs-globe .rs-here{padding:8px 10px;border-radius:8px;color:#D0D7EE;font-size:15px;text-decoration:none}
+.rs-globe .rs-langs a:hover{background:rgba(45,212,191,.10);color:#2DD4BF}
+.rs-globe .rs-here{color:#2DD4BF;font-weight:600}
+@media (max-width:1020px){.rs-globe{order:1;margin-left:auto;margin-right:8px}.nav-toggle{order:2}}
+/* the phone menu at any width where the menu's words don't fit (a longer language, a big font): the few lines in
+   GLOBE_JS measure the bar and set .rs-tight — the same rules as style.css's max-width:1020px block */
+/* on a wide screen the menu's own width is capped (--max-width): the globe sits in the margin outside it (.rs-out), and
+   the menu may use more of the screen than that cap when a longer language needs it (up to 130px short of each edge) */
+.nav.rs-out .nav-inner{max-width:max(var(--max-width), calc(100vw - 260px))}
+.nav.rs-out .rs-globe{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0}
+/* a translated menu's words are longer than English's: on a desktop the bar may use the screen up to 70px from each
+   edge, with a slightly tighter gap and 0.84rem words, so the full bar fits from 1366px wide */
+@media (min-width:1021px){html:not([lang="en"]) .nav.rs-out .nav-inner{max-width:max(var(--max-width), calc(100vw - 260px), min(calc(100vw - 140px), 1300px))}html:not([lang="en"]) .nav-links{gap:clamp(0.45rem,0.8vw,0.9rem)}html:not([lang="en"]) .nav-links a{font-size:0.84rem}}
+.rs-tight .nav-toggle{display:block;order:2}.rs-tight .rs-globe{order:1;margin-left:auto;margin-right:8px}
+.rs-tight .nav-links{display:none;position:absolute;top:var(--nav-height);left:0;right:0;background:rgba(4,6,13,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);flex-direction:column;align-items:stretch;padding:1.5rem;gap:1.1rem;border-bottom:1px solid var(--rule);max-height:calc(100vh - var(--nav-height));overflow-y:auto}
+.rs-tight .nav-links.open{display:flex}.rs-tight .nav-links .has-sub{display:block}.rs-tight .nav-links .has-sub>a{display:inline-block}
+.rs-tight .sub-menu{display:none;position:static;margin:10px 0 0 4px;padding:2px 0 2px 14px;border-left:1px solid var(--rule)}.rs-tight .has-sub.open>.sub-menu{display:block}
+.rs-tight .sub-menu a{display:block;padding:7px 0;color:var(--ink-soft)}.rs-tight .nav-cta{text-align:center}
+/* the offer: one closable line under the menu, in the reader's own language, when their browser's language has
+   this page and they haven't chosen yet — the same bar and words as the meeting finder's (sitenav.mjs .rsn-offer) */
+.rs-offer{position:fixed;top:var(--nav-height);left:0;right:0;z-index:998;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#0E3B36;color:#E6FFFA;padding:8px 16px;font:14px/1.4 var(--font-ui,system-ui)}
+.rs-offer a{color:#5EEAD4;font-weight:600;text-decoration:underline}
+.rs-offer button{background:none;border:0;color:inherit;font-size:22px;line-height:1;min-width:36px;min-height:36px;cursor:pointer}
+</style>
+</head>
+<body>
+  <main><div class="container" style="padding:80px 20px;text-align:center">
+    <p>Открываем Традицию на сегодня…</p>
+    <p><a href="/ru/daily-tradition/">Традиции дня →</a></p>
+  </div></main>
+<script>window.RS_T={"p":{"Close":"Закрыть","Big Book app":"Приложение Большой книги","Open web app":"Открыть веб-приложение","Free · also on Google Play":"Бесплатно · есть и в Google Play","Install":"Установить","In-app purchases · Free":"Покупки в приложении · Бесплатно","Get AA Big Book Search + AI Guide on Google Play":"Скачать AA Big Book Search + AI Guide в Google Play","Open AA Big Book Search + AI Guide, the free web app":"Открыть AA Big Book Search + AI Guide, бесплатное веб-приложение","Today":"Сегодня","Latest reading":"Последнее чтение","Sit with":"Поразмышляйте","Open this reading":"Открыть это чтение","Ask Recovery Einstein about today's Tradition":"Спросить Recovery Einstein о сегодняшней Традиции","Quick answer":"Короткий ответ","Long Form":"Развёрнутая форма","Appendix I":"Приложение I","The Twelve Traditions — Long Form":"Двенадцать Традиций — развёрнутая форма","The complete, unabridged Traditions (pp. 563–566).":"Полный, несокращённый текст Традиций (стр. 563–566).","Most people are only ever shown the \u003cstrong>short form\u003c/strong> (pp. 561–562). The Long Form is the full text — it is where Tradition Three states that alcoholics may call themselves an A.A. group “provided that, as a group, they have no other affiliation.”":"Большинству людей показывают только \u003cstrong>краткую форму\u003c/strong> (стр. 561–562). Развёрнутая форма — это полный текст: именно в ней Третья традиция говорит, что алкоголики могут называть себя группой АА, «при условии, что как группа они не входят в какую-либо другую организацию».","exact phrase":"точная фраза","Page {n}":"Страница {n}","You're looking for \u003cstrong>page {n}\u003c/strong> of the Big Book, 4th Edition.":"Вы ищете \u003cstrong>страницу {n}\u003c/strong> Большой книги, 4-е издание.","What's on page {n} →":"Что на странице {n} →","Read it in the app →":"Прочитать в приложении →","A.A. offers the whole book free —":"АА бесплатно предлагает всю книгу —","read this page at aa.org →":"прочитать эту страницу на aa.org (на английском) →","Get your own copy →":"Купить свой экземпляр →","Reading the Big Book with someone who knows every page?":"Хотите читать Большую книгу с тем, кто знает каждую страницу?","Meet Recovery Einstein →":"Знакомьтесь: Recovery Einstein →","Steps, chapters &amp; references":"Шаги, главы и ссылки","Quick answers":"Короткие ответы","Searching the Big Book…":"Ищем в Большой книге…","In the Big Book":"В Большой книге","No pages matched “{q}.” Try a word or short phrase from the text, a page number, or a topic like \u003cem>resentment\u003c/em> or \u003cem>acceptance\u003c/em>.":"Ни одна страница не подошла под «{q}». Поиск идёт по английскому тексту книги: попробуйте английское слово или короткую фразу из текста, номер страницы или тему, например \u003cem>resentment\u003c/em> или \u003cem>acceptance\u003c/em>.","1 page":"1 страница","1 quick answer":"1 короткий ответ","{n} quick answers":"Короткие ответы: {n}","1 reference":"1 ссылка","{n} references":"Ссылки: {n}","1 passage":"1 отрывок","{n} passages":"Отрывки: {n}","Results for “{q}”: {list}.":"Результаты по запросу «{q}»: {list}.","No results for “{q}.”":"По запросу «{q}» ничего не найдено.","Searching…":"Ищем…","Full-text search is unavailable right now. Quick answers are still here.":"Полнотекстовый поиск сейчас недоступен. Короткие ответы по-прежнему здесь.","Search is unavailable right now. Please try again in a moment.":"Поиск сейчас недоступен. Пожалуйста, попробуйте ещё раз через минуту.","Step":"Шаг","Chapter":"Глава","Reference":"Ссылка","Page":"Страница","Chapter {n} – {x}":"Глава {n}. {x}","Step {n}":"Шаг {n}","Pages {n} to {x}":"Страницы с {n} по {x}","Go directly to page {n}":"Перейти сразу к странице {n}","Found in {x}":"Найдено: {x}","The Doctor's Opinion":"Мнение доктора","Bill's Story":"История Билла","There Is a Solution":"Решение есть","More About Alcoholism":"И снова об алкоголизме","We Agnostics":"Мы, агностики","How It Works":"Как это работает","Into Action":"К действию","Working With Others":"Работа с другими","To Wives":"К жёнам","The Family Afterward":"Семья: новый этап","To Employers":"К работодателям","A Vision For You":"Заглянем в ваше будущее","The Promises":"Обещания","Third Step Prayer":"Молитва Третьего шага","Seventh Step Prayer":"Молитва Седьмого шага","Twelve Traditions":"Двенадцать Традиций","Spiritual Experience":"Духовный опыт","Appendix":"Приложение","Contents":"Содержание","Admitted we were powerless over alcohol—that our lives had become unmanageable.":"Мы признали своё бессилие перед алкоголем, признали, что мы потеряли контроль над собой.","Came to believe that a Power greater than ourselves could restore us to sanity.":"Пришли к убеждению, что только Сила более могущественная, чем мы, может вернуть нам здравомыслие.","Made a decision to turn our will and our lives over to the care of God as we understood Him.":"Приняли решение препоручить нашу волю и нашу жизнь Богу, как мы Его понимали.","Made a searching and fearless moral inventory of ourselves.":"Глубоко и бесстрашно оценили себя и свою жизнь с нравственной точки зрения.","Admitted to God, to ourselves, and to another human being the exact nature of our wrongs.":"Признали перед Богом, собой и каким-либо другим человеком истинную природу наших заблуждений.","Were entirely ready to have God remove all these defects of character.":"Полностью подготовили себя к тому, чтобы Бог избавил нас от всех наших недостатков.","Humbly asked Him to remove our shortcomings.":"Смиренно просили Его исправить наши изъяны.","Made a list of all persons we had harmed, and became willing to make amends to them all.":"Составили список всех тех людей, кому мы причинили зло, и преисполнились желанием загладить свою вину перед ними.","Made direct amends to such people wherever possible, except when to do so would injure them or others.":"Лично возмещали причинённый этим людям ущерб, где только возможно, кроме тех случаев, когда это могло повредить им или кому-либо другому.","Continued to take personal inventory and when we were wrong promptly admitted it.":"Продолжали самоанализ и, когда допускали ошибки, сразу признавали это.","Sought through prayer and meditation to improve our conscious contact with God as we understood Him, praying only for knowledge of His will for us and the power to carry that out.":"Стремились путём молитвы и размышления углубить соприкосновение с Богом, как мы понимали Его, молясь лишь о знании Его воли, которую нам надлежит исполнить, и о даровании силы для этого.","Having had a spiritual awakening as the result of these Steps, we tried to carry this message to alcoholics, and to practice these principles in all our affairs.":"Достигнув духовного пробуждения, к которому привели эти шаги, мы старались донести смысл наших идей до других алкоголиков и применять эти принципы во всех наших делах.","Personal Stories – Part I":"Личные истории — часть I","Personal Stories – Part II":"Личные истории — часть II","Personal Stories – Part III":"Личные истории — часть III","Personal Stories":"Личные истории","Foreword to First Edition":"Предисловие к первому изданию","Foreword to Second Edition":"Предисловие ко второму изданию","Foreword to Third Edition":"Предисловие к третьему изданию","Foreword to Fourth Edition":"Предисловие к четвёртому изданию","Preface":"Введение","Title Page":"Титульный лист","Copyright Page":"Страница авторских прав","Appendix I – The A.A. Tradition":"Приложение I. Традиция АА","Appendix II – Spiritual Experience":"Приложение II. Духовный опыт","Appendix III – The Medical View":"Приложение III. Взгляд медицины на АА","Appendix IV – The Lasker Award":"Приложение IV. Премия Ласкера","Appendix V – The Religious View":"Приложение V. Взгляд религии на АА","Appendix VI – How to Get in Touch":"Приложение VI. Как связаться с АА","Appendix VII – Twelve Concepts":"Приложение VII. Двенадцать концепций"},"r":[],"skip":""};</script><script src="/rs-t.js?v=1"></script>
+
+<script>/*rs-globe*/(function(){var n=document.querySelector('nav.nav'),i=n&&n.querySelector('.nav-inner');function over(){return i.scrollWidth>i.clientWidth+1}function fit(){if(!i)return;n.classList.remove('rs-tight','rs-out');n.classList.add('rs-out');if(!over()&&innerWidth-i.getBoundingClientRect().right>=60&&innerWidth>1020)return;n.classList.remove('rs-out');if(!over())return;if(over())n.classList.add('rs-tight')}fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.rs-globe a[data-hl],.rs-offer a[data-hl]');if(!a)return;var v=a.getAttribute('data-hl');try{localStorage.setItem('rs_hl',v)}catch(x){}try{document.cookie='rs_hl='+encodeURIComponent(v)+'; path=/; max-age=31536000; SameSite=Lax'}catch(x){}},true);
+(function(){try{if(localStorage.getItem('rs_lang_offer')||localStorage.getItem('rs_hl'))return}catch(e){return}if(/(?:^|; )rs_hl=/.test(document.cookie))return;
+var cur=(document.documentElement.lang||'en').toLowerCase().split('-')[0],want=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase().split('-')[0]});
+if(!want[0]||want[0]===cur)return;var T={"en":["This page is also in English.","View in English"],"es":["Esta página también está en español.","Ver en español"],"pt":["Esta página também está em português.","Ver em português"],"fr":["Cette page existe aussi en français.","Voir en français"],"fa":["این صفحه به فارسی هم هست.","خواندن به فارسی"],"pl":["Ta strona jest też po polsku.","Czytaj po polsku"],"de":["Diese Seite gibt es auch auf Deutsch.","Auf Deutsch lesen"],"sv":["Den här sidan finns också på svenska.","Läs på svenska"],"nl":["Deze pagina is er ook in het Nederlands.","Lees in het Nederlands"],"hi":["यह पेज हिंदी में भी है।","हिंदी में पढ़ें"],"ja":["このページは日本語でもお読みいただけます。","日本語で読む"],"ru":["Эта страница есть и на русском.","Читать на русском"],"ar":["هذه الصفحة متاحة بالعربية أيضًا.","اقرأ بالعربية"],"tr":["Bu sayfa Türkçe olarak da var.","Türkçe oku"],"he":["הדף הזה קיים גם בעברית.","לקריאה בעברית"]},pick=null;document.querySelectorAll('.rs-globe a[data-hl]').forEach(function(a){var c=(a.getAttribute('data-hl')||'').split('-')[0];if(!pick&&T[c]&&want.indexOf(c)>-1)pick=a});if(!pick)return;
+var c=pick.getAttribute('data-hl').split('-')[0],bar=document.createElement('div');bar.className='rs-offer';bar.lang=pick.getAttribute('lang')||c;bar.dir=pick.getAttribute('dir')||'ltr';
+var s=document.createElement('span');s.textContent=T[c][0];var a=document.createElement('a');a.href=pick.getAttribute('href');a.textContent=T[c][1];a.setAttribute('data-hl',pick.getAttribute('data-hl'));
+var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','×');x.textContent='×';function seen(){try{localStorage.setItem('rs_lang_offer','1')}catch(e){}}
+a.addEventListener('click',seen);x.addEventListener('click',function(){seen();bar.remove()});bar.appendChild(s);bar.appendChild(a);bar.appendChild(x);document.body.appendChild(bar)})();</script></body>
+</html>

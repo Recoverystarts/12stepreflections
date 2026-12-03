@@ -1,0 +1,10 @@
+{
+  "name": "recoverystarts-i18n",
+  "private": true,
+  "type": "module",
+  "description": "The translation pipeline. Cloudflare Pages serves the built files; this runs locally.",
+  "dependencies": {
+    "parse5": "^7.1.2",
+    "rtlcss": "^4.3.0"
+  }
+}
