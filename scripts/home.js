@@ -4,7 +4,7 @@
  * the hero's buttons are Today's Reading and the Big Book page by page (beside the search engine and Recovery
  * Einstein); the meeting buttons and "Know a meeting we're missing?" become one line, "Looking for a meeting?
  * → recoverystarts.com"; the doors are Daily Reading, the Big Book, the 12 Steps, the Traditions, the Concepts and
- * A.A. Questions; the walkthrough video sits below the library. Words per language: scripts/home-strings.json.
+ * AA Questions; the walkthrough video sits below the library. Words per language: scripts/home-strings.json.
  * The sources keep the old home page so the translation pipeline's segment ids (i18n/) stay the same.
  *
  *   node scripts/home.js dist

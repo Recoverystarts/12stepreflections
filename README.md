@@ -1,9 +1,9 @@
 # 12stepreflections.com
 
 The static website for **12 Step Reflections**: the readings site (a daily reading, the Big Book page by page, the
-12 Steps, Traditions and Concepts, A.A. questions) and the home of the Recovery Einstein AI Big Book companion. The
+12 Steps, Traditions and Concepts, AA questions) and the home of the Recovery Einstein AI Big Book companion. The
 meeting finder is a separate site, recoverystarts.com. This repo started as a copy of that site; the build
-(`scripts/home.js`, `scripts/brand.js`, `scripts/own-domain.js`) gives the site its home page, name, menu and address.
+(`scripts/home.js`, `scripts/about.js`, `scripts/brand.js`, `scripts/own-domain.js`) gives the site its home page, About page, name, menu and address.
 
 Deployed by the **Cloudflare Pages ↔ GitHub integration**: every push to `main`
 builds. Build command `sh scripts/pages-dist.sh`, output directory `dist`;
