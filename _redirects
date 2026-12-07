@@ -24,5 +24,31 @@
 
 # /ai/ is the readable twin of the meetings' llms.txt,
 # served by the meeting finder under /meetings/ (the worker proxies /meetings/*).
-/ai /meetings/ai/ 302
-/ai/ /meetings/ai/ 302
+/ai https://recoverystarts.com/meetings/ai/ 302
+/ai/ https://recoverystarts.com/meetings/ai/ 302
+
+# 12stepreflections.com holds the reading pages; the meeting finder is at recoverystarts.com. Its addresses here,
+# with or without /<lang>/, go to the same path there (scripts/own-domain.js lists them).
+/meetings https://recoverystarts.com/meetings 301
+/meetings/* https://recoverystarts.com/meetings/:splat 301
+/maps https://recoverystarts.com/maps 301
+/maps/* https://recoverystarts.com/maps/:splat 301
+/add-meeting https://recoverystarts.com/add-meeting 301
+/add-meeting/* https://recoverystarts.com/add-meeting/:splat 301
+/online https://recoverystarts.com/online 301
+/online/* https://recoverystarts.com/online/:splat 301
+/family https://recoverystarts.com/family 301
+/family/* https://recoverystarts.com/family/:splat 301
+/substances https://recoverystarts.com/substances 301
+/substances/* https://recoverystarts.com/substances/:splat 301
+/behaviors https://recoverystarts.com/behaviors 301
+/behaviors/* https://recoverystarts.com/behaviors/:splat 301
+/balance https://recoverystarts.com/balance 301
+/balance/* https://recoverystarts.com/balance/:splat 301
+/:lang/meetings https://recoverystarts.com/:lang/meetings/ 301
+/:lang/meetings/* https://recoverystarts.com/:lang/meetings/:splat 301
+/:lang/maps https://recoverystarts.com/:lang/maps/ 301
+/:lang/maps/* https://recoverystarts.com/:lang/maps/:splat 301
+/:lang/add-meeting https://recoverystarts.com/:lang/add-meeting/ 301
+/:lang/add-meeting/* https://recoverystarts.com/:lang/add-meeting/:splat 301
+/sitemap-meetings.xml https://recoverystarts.com/sitemap-meetings.xml 301
