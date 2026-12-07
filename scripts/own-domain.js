@@ -27,12 +27,16 @@ const LANG = `(?:(?:${LANGS.join("|")})/)?`;
 const END = `(?=[/"'\\s<?#)\\]]|$)`;
 const FINDER_PATH = new RegExp(`^/${LANG}(?:${MEETING_FINDER.join("|")})${END}`);
 const ABSOLUTE = /https?:\/\/(?:www\.)?recoverystarts\.com(?=[/"'\s<?#)\]]|$)(\/[^"'\s<>)\]]*)?/g;
-const RELATIVE_FINDER = new RegExp(`(href=["'])(/${LANG}(?:${MEETING_FINDER.join("|")})${END})`, "g");
+const RELATIVE_FINDER = new RegExp(`(href=["'])(/${LANG}(?:${MEETING_FINDER.join("|")})${END}[^"']*)`, "g");
 const OTHER_SITEMAP_URL = /\s*<(url|sitemap)>\s*<loc>https?:\/\/(?:www\.)?recoverystarts\.com[\s\S]*?<\/\1>/g;
+// recoverystarts.com sends /maps/ to its home page and /maps/online/ to /#online (its _redirects), so links go there
+// in one step
+const finderUrl = (p) =>
+  /^\/maps\/?$/.test(p) ? FINDER + "/" : /^\/maps\/online\/?$/.test(p) ? FINDER + "/#online" : FINDER + p;
 
 function rewrite(text, file) {
-  let out = text.replace(ABSOLUTE, (m, p = "") => (FINDER_PATH.test(p) ? FINDER + p : HOST + p));
-  if (/\.html?$/.test(file)) out = out.replace(RELATIVE_FINDER, (_, a, p) => a + FINDER + p);
+  let out = text.replace(ABSOLUTE, (m, p = "") => (FINDER_PATH.test(p) ? finderUrl(p) : HOST + p));
+  if (/\.html?$/.test(file)) out = out.replace(RELATIVE_FINDER, (_, a, p) => a + finderUrl(p));
   if (/sitemap[^/]*\.xml$/.test(file)) out = out.replace(OTHER_SITEMAP_URL, "").replace(/reading page on recoverystarts\.com/g, "reading page on 12stepreflections.com");
   if (path.basename(file) === "robots.txt") out = out.replace(/^Sitemap: https?:\/\/(?:www\.)?recoverystarts\.com\S*\r?\n/gm, "");
   return out;

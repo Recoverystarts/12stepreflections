@@ -29,9 +29,13 @@
 
 # 12stepreflections.com holds the reading pages; the meeting finder is at recoverystarts.com. Its addresses here,
 # with or without /<lang>/, go to the same path there (scripts/own-domain.js lists them).
+# recoverystarts.com sends /maps/ to its home page and /maps/online/ to /#online: one hop straight there
+/maps https://recoverystarts.com/ 301
+/maps/ https://recoverystarts.com/ 301
+/maps/online https://recoverystarts.com/#online 301
+/maps/online/ https://recoverystarts.com/#online 301
 /meetings https://recoverystarts.com/meetings 301
 /meetings/* https://recoverystarts.com/meetings/:splat 301
-/maps https://recoverystarts.com/maps 301
 /maps/* https://recoverystarts.com/maps/:splat 301
 /add-meeting https://recoverystarts.com/add-meeting 301
 /add-meeting/* https://recoverystarts.com/add-meeting/:splat 301
