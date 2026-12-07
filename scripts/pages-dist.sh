@@ -10,4 +10,6 @@ tar --exclude=./dist --exclude=./.git --exclude=./.github --exclude=./node_modul
 # This domain carries no Raptive ads: take their head tag and the health tag out of every page in the build.
 find dist -name '*.html' -exec sed -i -e 's#<!-- Raptive Head Tag Manual -->.*<!-- End of Raptive Head Tag -->##' -e '/<meta name="health-directed-treatment"[^>]*>/d' {} +
 echo "pages-dist: Raptive tag removed, $(grep -rl 'adthrive' dist --include='*.html' | wc -l) pages still mention adthrive"
+# Every page here names 12stepreflections.com; the meeting finder stays at recoverystarts.com (scripts/own-domain.js).
+node scripts/own-domain.js dist
 echo "pages-dist: $(find dist -type f | wc -l) files in dist/"
