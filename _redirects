@@ -1,7 +1,3 @@
-# ads.txt is served by Raptive. www.recoverystarts.com/ads.txt first 301s to the apex (a zone rule, not in this repo),
-# then here: one hop off-domain.
-/ads.txt https://ads.adthrive.com/sites/6ae0f40dc893d31cf2e0eb8c/ads.txt 301
-
 # Legacy paths still indexed by Google — walk people home, not to a 404
 /services/ / 301
 /services / 301
