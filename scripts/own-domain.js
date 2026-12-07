@@ -12,7 +12,8 @@
  *    absolute recoverystarts.com link.
  *  - The meeting-finder pages leave dist/ (_redirects sends those addresses to recoverystarts.com).
  *  - Sitemaps keep only 12stepreflections.com addresses; robots.txt names only this domain's sitemaps.
- *  - read.recoverystarts.com and app.recoverystarts.com are other services and are left as they are.
+ *  - read.recoverystarts.com and app.recoverystarts.com are other services and are left as they are, and so is a link
+ *    marked class="finder-link" to the meeting finder's home page.
  */
 const fs = require("fs");
 const path = require("path");
@@ -34,8 +35,14 @@ const OTHER_SITEMAP_URL = /\s*<(url|sitemap)>\s*<loc>https?:\/\/(?:www\.)?recove
 const finderUrl = (p) =>
   /^\/maps\/?$/.test(p) ? FINDER + "/" : /^\/maps\/online\/?$/.test(p) ? FINDER + "/#online" : FINDER + p;
 
+// a link marked class="finder-link" (the home page's "Looking for a meeting?") names the meeting finder's own home page
+const FINDER_LINK = /<a class="finder-link" href="https?:\/\/(?:www\.)?recoverystarts\.com\/?"/g;
+
 function rewrite(text, file) {
-  let out = text.replace(ABSOLUTE, (m, p = "") => (FINDER_PATH.test(p) ? finderUrl(p) : HOST + p));
+  const kept = [];
+  let out = text.replace(FINDER_LINK, (m) => `\u0000${kept.push(m) - 1}\u0000`);
+  out = out.replace(ABSOLUTE, (m, p = "") => (FINDER_PATH.test(p) ? finderUrl(p) : HOST + p));
+  out = out.replace(/\u0000(\d+)\u0000/g, (_, i) => kept[i]);
   if (/\.html?$/.test(file)) out = out.replace(RELATIVE_FINDER, (_, a, p) => a + finderUrl(p));
   if (/sitemap[^/]*\.xml$/.test(file)) out = out.replace(OTHER_SITEMAP_URL, "").replace(/reading page on recoverystarts\.com/g, "reading page on 12stepreflections.com");
   if (path.basename(file) === "robots.txt") out = out.replace(/^Sitemap: https?:\/\/(?:www\.)?recoverystarts\.com\S*\r?\n/gm, "");

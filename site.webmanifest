@@ -1,7 +1,7 @@
 {
-  "name": "Recovery Starts",
-  "short_name": "Recovery Starts",
-  "description": "Free recovery readings, the Big Book page by page, and a worldwide meeting directory.",
+  "name": "12 Step Reflections",
+  "short_name": "12 Step Reflections",
+  "description": "Free recovery readings: a daily reading, the Big Book page by page, and the 12 Steps, Traditions and Concepts.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
