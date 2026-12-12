@@ -7,8 +7,8 @@ mkdir dist
 tar --exclude=./dist --exclude=./.git --exclude=./.github --exclude=./node_modules --exclude='*/node_modules' \
     --exclude=./functions --exclude=./i18n --exclude=./scripts --exclude=./tests --exclude=./grok-handoff \
     -cf - . | tar -xf - -C dist
-# This domain carries no Raptive ads: take their head tag and the health tag out of every page in the build.
-find dist -name '*.html' -exec sed -i -e 's#<!-- Raptive Head Tag Manual -->.*<!-- End of Raptive Head Tag -->##' -e '/<meta name="health-directed-treatment"[^>]*>/d' {} +
+# This domain carries no Raptive ads: take their head tag out of every page in the build.
+find dist -name '*.html' -exec sed -i -e 's#<!-- Raptive Head Tag Manual -->.*<!-- End of Raptive Head Tag -->##' {} +
 echo "pages-dist: Raptive tag removed, $(grep -rl 'adthrive' dist --include='*.html' | wc -l) pages still mention adthrive"
 # The home page leads with the readings (scripts/home.js).
 node scripts/home.js dist
