@@ -371,7 +371,7 @@ function phase2Download(opts) {
     "@type": "SoftwareApplication",
     name: "Recovery Einstein",
     operatingSystem: "Web, Android",
-    applicationCategory: "HealthApplication",
+    applicationCategory: "ReferenceApplication",
     url: "https://app.recoverystarts.com",
     description: "AI-powered AA Big Book companion app with four Einstein personality modes, voice conversations, and daily reflections.",
     offers: tiers.map((t) => ({

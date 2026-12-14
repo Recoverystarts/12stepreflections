@@ -59,7 +59,7 @@ function home(s, lang) {
   s = one(s, /"alternateName":"RecoveryStarts\.com"/, () => '"alternateName":"12StepReflections.com"', "website alternateName");
   s = one(s, /"description":"An independent recovery awareness project: [^"]*"/, () => '"description":"An independent recovery awareness project: free daily readings, the Big Book page by page, the Twelve Steps, Traditions and Concepts, and Recovery Einstein - an AI Big Book companion. Not affiliated with any fellowship."', "organization description");
   s = one(s, /"description":"Free recovery meeting directory, [^"]*"/, () => '"description":"Free daily readings, the Big Book page by page, the Twelve Steps, Traditions and Concepts, and Recovery Einstein - an AI Big Book companion."', "website description");
-  s = one(s, /"The Twelve Traditions","recovery meetings",/, () => '"The Twelve Traditions","The Twelve Concepts",', "knowsAbout");
+  s = one(s, /"The Twelve Traditions","recovery meetings","addiction recovery"\]/, () => '"The Twelve Traditions","The Twelve Concepts"]', "knowsAbout");
 
   s = one(s, /(<p class="lede">\s*)[\s\S]*?(\s*<\/p>)/, (_, a, b) => a + t.lede + b, "lede");
   s = one(s, /<a class="btn btn-violet" href="[^"]*">[^<]*<\/a>/, () => `<a class="btn btn-violet" href="${H.today}">${t.btn1}</a>`, "first button");
