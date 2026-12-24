@@ -51,7 +51,7 @@ Sitemap: https://recoverystarts.com/sitemap-meetings.xml
 Sitemap: https://recoverystarts.com/family/sitemap.xml
 # The substance fellowships map (M.A., NicA, D.A.A., H.A., Pills A. and DAA UK, served by its own Worker)
 Sitemap: https://recoverystarts.com/substances/sitemap.xml
-# The behaviors map (G.A., CoDA, FA, FAA and GAA, served by its own Worker)
+# The behaviors map (G.A., CoDA, FAA and GAA, served by its own Worker)
 Sitemap: https://recoverystarts.com/behaviors/sitemap.xml
 # The balance map (D.A., U.A., SpA, W.A., ITAA and CLA; the behaviors Worker sends /balance to its own service)
 Sitemap: https://recoverystarts.com/balance/sitemap.xml
